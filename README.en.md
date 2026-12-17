@@ -18,6 +18,10 @@
 
 ---
 
+https://github.com/user-attachments/assets/508343fe-d85d-40f2-b8c5-db0783a0e43a
+
+---
+
 ## Features
 
 - **1-Click X Import with Live Progress**: Paste any X tweet, note tweet, or X Article URL to automatically parse headings, bold text, code specs, cover art, and full-resolution images.

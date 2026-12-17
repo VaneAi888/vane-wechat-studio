@@ -18,7 +18,7 @@
 
 ---
 
-> 🎬 **上传 GitHub 时，直接把根目录的 `Vane-WeChat-Studio-Demo.mp4` 拖进此处的 README 编辑器，GitHub 会自动生成高清免跳转播放器（提交前删掉这行提示即可）。**
+https://github.com/user-attachments/assets/508343fe-d85d-40f2-b8c5-db0783a0e43a
 
 ---
 
