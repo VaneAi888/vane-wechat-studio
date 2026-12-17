@@ -1,0 +1,16 @@
+# Local secrets & runtime cache (NEVER commit)
+.config.json
+.cache/
+.env
+.env.*
+
+# Build outputs & local demo recordings
+dist/
+*.mp4
+*.zip
+*.tgz
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+node_modules/

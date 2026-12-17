@@ -1,0 +1,51 @@
+#!/bin/bash
+set -e
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$HOME/.nvm/versions/node/$(ls "$HOME/.nvm/versions/node" 2>/dev/null | tail -n 1)/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+PORT="${PORT:-3456}"
+URL="http://localhost:${PORT}"
+HEALTH_URL="http://127.0.0.1:${PORT}/api/health"
+STATE_DIR="$HOME/.vane-wechat-studio"
+PATH_RECORD="${STATE_DIR}/.project_path"
+
+# Resolve project directory cleanly with zero hardcoded personal paths
+BUNDLE_PARENT="$(cd "$(dirname "$0")/../../.." && pwd)"
+if [ -f "${BUNDLE_PARENT}/server.mjs" ]; then
+  PROJECT_DIR="${BUNDLE_PARENT}"
+  mkdir -p "${STATE_DIR}"
+  echo "${PROJECT_DIR}" > "${PATH_RECORD}"
+elif [ -f "${PATH_RECORD}" ] && [ -f "$(cat "${PATH_RECORD}")/server.mjs" ]; then
+  PROJECT_DIR="$(cat "${PATH_RECORD}")"
+else
+  /usr/bin/osascript -e 'display alert "找不到 Vane WeChat Studio 项目目录" message "请将 Vane WeChat Studio.app 放回解压后的项目文件夹内（与 server.mjs 同级）并双击启动一次。" as critical'
+  exit 1
+fi
+
+# If server is already running, open browser immediately
+if /usr/bin/curl -sf "${HEALTH_URL}" >/dev/null 2>&1; then
+  /usr/bin/open "${URL}"
+  exit 0
+fi
+
+NODE_BIN="$(command -v node || true)"
+if [ -z "${NODE_BIN}" ]; then
+  /usr/bin/osascript -e 'display alert "未检测到 Node.js" message "请先安装 Node.js 20+（https://nodejs.org），安装完成后再次双击即可使用。" as critical'
+  exit 1
+fi
+
+mkdir -p "${PROJECT_DIR}/.cache"
+cd "${PROJECT_DIR}"
+
+nohup "${NODE_BIN}" "${PROJECT_DIR}/server.mjs" > "${PROJECT_DIR}/.cache/server.log" 2>&1 </dev/null &
+echo $! > "${PROJECT_DIR}/.cache/server.pid"
+
+for _ in $(seq 1 20); do
+  if /usr/bin/curl -sf "${HEALTH_URL}" >/dev/null 2>&1; then
+    /usr/bin/open "${URL}"
+    exit 0
+  fi
+  sleep 0.2
+done
+
+/usr/bin/open "${URL}"
+exit 0

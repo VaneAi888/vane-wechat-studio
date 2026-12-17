@@ -1,0 +1,47 @@
+{
+  "name": "vane-wechat-studio",
+  "version": "1.0.0",
+  "description": "Apple-grade WeChat Official Account typography studio with 1-click X (Twitter) article/tweet import and WeChat Draft Box sync.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "vane-wechat-studio": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "public/",
+    "assets/",
+    "server.mjs",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "cli": "node bin/cli.mjs",
+    "pack:release": "bash scripts/build-release.sh"
+  },
+  "keywords": [
+    "wechat",
+    "wechat-mp",
+    "公众号",
+    "公众号排版",
+    "markdown",
+    "apple-style",
+    "twitter",
+    "x-article",
+    "draft-box",
+    "vane-wechat-studio"
+  ],
+  "author": "不叫韦恩 (@VaneAILab) <https://x.com/VaneAILab>",
+  "homepage": "https://dinggao.design/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VaneAi888/vane-wechat-studio.git"
+  },
+  "license": "MIT"
+}
