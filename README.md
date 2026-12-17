@@ -54,10 +54,10 @@ https://github.com/user-attachments/assets/508343fe-d85d-40f2-b8c5-db0783a0e43a
 
 > 前置要求：本机安装 [Node.js 20+](https://nodejs.org/)（无需安装任何其他依赖包）。
 
-### 方式一：`npx` 一行命令（最快）
+### 方式一：`npx` 一行命令（免克隆，最快）
 
 ```bash
-npx vane-wechat-studio
+npx github:VaneAi888/vane-wechat-studio
 ```
 
 自动启动本地服务并打开浏览器 `http://localhost:3456`。配置保存在 `~/.vane-wechat-studio/`，下次运行无需重填。

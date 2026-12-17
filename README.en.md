@@ -36,10 +36,10 @@ https://github.com/user-attachments/assets/508343fe-d85d-40f2-b8c5-db0783a0e43a
 
 Requires [Node.js 20+](https://nodejs.org/).
 
-### Option 1: `npx` (Fastest)
+### Option 1: `npx` (Fastest, zero install)
 
 ```bash
-npx vane-wechat-studio
+npx github:VaneAi888/vane-wechat-studio
 ```
 
 ### Option 2: Pre-packaged Release (macOS & Windows)

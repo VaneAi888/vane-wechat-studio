@@ -21,7 +21,7 @@ for (let i = 0; i < args.length; i++) {
   by 不叫韦恩 (@VaneAILab) · https://dinggao.design/
 
   Usage:
-    npx vane-wechat-studio [options]
+    npx github:VaneAi888/vane-wechat-studio [options]
 
   Options:
     -p, --port <number>   指定端口（默认 3456）
